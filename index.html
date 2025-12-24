@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheela Mahato - Software Engineer</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for Inter font and smooth scrolling */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* Global Dark Mode Base */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #0c101c; /* Deeper Dark Base */
+            color: #e5e7eb; /* Gray-200 */
+            overflow-x: hidden;
+        }
+        
+        .section-padding {
+            padding: 5rem 1rem;
+        }
+        @media (min-width: 768px) {
+            .section-padding {
+                padding: 7rem 3rem;
+            }
+        }
+        /* Customizing focus state for accessibility */
+        :focus {
+            outline: 2px solid #06b6d4; /* Cyan-500 accent */
+            outline-offset: 3px;
+            border-radius: 0.5rem;
+        }
+
+        /* --- Custom Animations & Background --- */
+
+        /* Dynamic Background for Home Section */
+        @keyframes floating-blob {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+            33% { transform: translate(150px, -100px) scale(1.1); opacity: 0.6; }
+            66% { transform: translate(-150px, 50px) scale(0.9); opacity: 0.4; }
+            100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+        }
+
+        .dynamic-bg {
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .dynamic-bg::before,
+        .dynamic-bg::after {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            opacity: 0.5;
+            filter: blur(100px);
+            z-index: -1; 
+            transition: opacity 0.5s;
+        }
+
+        .dynamic-bg::before {
+            top: 5%;
+            left: 5%;
+            background: rgba(6, 192, 212, 0.5); /* Cyan */
+            animation: floating-blob 15s infinite ease-in-out alternate;
+        }
+
+        .dynamic-bg::after {
+            bottom: 5%;
+            right: 5%;
+            background: rgba(249, 115, 22, 0.4); /* Orange (Fanta-like accent) */
+            animation: floating-blob 12s infinite reverse ease-in-out alternate;
+        }
+        
+        /* Profile Image Pulsating Effect */
+        @keyframes pulse-shadow {
+            0% { box-shadow: 0 0 10px rgba(6, 182, 212, 0.6); }
+            50% { box-shadow: 0 0 25px rgba(6, 182, 212, 0.9); }
+            100% { box-shadow: 0 0 10px rgba(6, 182, 212, 0.6); }
+        }
+
+        .profile-pulse {
+            animation: pulse-shadow 3s infinite ease-in-out;
+            border: 5px solid #06b6d4; /* Cyan border */
+        }
+        
+        /* Typing Cursor Effect CSS */
+        @keyframes blink-cursor {
+            from, to { border-color: transparent }
+            50% { border-color: #f97316; } /* Orange cursor for focus */
+        }
+        .typing-cursor {
+            border-right: 4px solid #f97316; 
+            animation: blink-cursor 0.7s step-end infinite;
+        }
+
+        /* About Image Tilt/Parallax Effect */
+        .about-img-container {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .about-img {
+            transform: translateZ(0); /* Force GPU acceleration */
+            transition: transform 0.5s ease-out, box-shadow 0.5s ease-out;
+        }
+        .about-img-container:hover .about-img {
+            transform: rotateY(5deg) rotateX(5deg) scale(1.05);
+            box-shadow: 0 40px 60px rgba(6, 182, 212, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-gray-900/90 backdrop-blur-sm shadow-2xl border-b border-cyan-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- LOGO ENHANCED WITH ROCKET ICON -->
+                <a href="#home" class="text-2xl font-bold text-cyan-500 rounded-lg p-1 transition-colors duration-300 hover:text-orange-500">🚀 SHEELA</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Home Section (Interactive Dynamic Background) -->
+        <section id="home" class="section-padding dynamic-bg min-h-[90vh] flex items-center">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center px-4 z-20 relative">
+                <div class="order-2 md:order-1 text-center md:text-left">
+                    <p class="text-xl text-gray-400 mb-3 font-medium tracking-wider">Hello, I am</p>
+                    
+                    <!-- Typing Effect Target 1: Name -->
+                    <h1 id="name-text" class="text-6xl md:text-8xl font-extrabold text-white leading-tight mb-5"></h1>
+                    
+                    <!-- Typing Effect Target 2: Title -->
+                    <p id="title-text" class="text-2xl md:text-3xl text-orange-500 font-semibold"></p>
+                    
+                    <!-- WRAPPER FOR BUTTONS AND SOCIAL LINKS (Added mt-10) -->
+                    <div class="mt-10 flex flex-col items-center md:items-start space-y-4">
+                        <!-- Main Buttons -->
+                        <div class="flex justify-center md:justify-start space-x-6">
+                            <a href="https://drive.google.com/file/d/1lpCJLwXmWgtRuqcNYkrpNYmfI5LWm_tZ/view?usp=sharing" target="_blank" class="btn-primary">Download Resume</a>
+                            <a href="#contact" class="btn-secondary">Get In Touch</a>
+                        </div>
+
+                        <!-- Social Icons (NEW) - Placed below the buttons -->
+                        <div class="flex justify-center md:justify-start space-x-4 pt-2">
+                            <!-- GitHub Link (Remember to update the Href!) -->
+                            <a href="https://github.com/sheelamahato24" target="_blank" class="social-icon group" aria-label="GitHub Profile">
+                                <svg xmlns="http:https://github.com/SheelaMahato//www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-500 group-hover:text-white transition-colors"><path d="M15 22v-4a4.8 4.8 0 00-1-3.5c3-1 3-5 3-5a2.6 2.6 0 00-2.4-2.8c.4-1 .4-2.4-.2-3.8A7 7 0 0012 3c-1.8 0-3.5.7-4.5 2a2.6 2.6 0 00-.2 3.8c-1.4.3-2.4 1.7-2.4 2.8s0 4 3 5c-.7.5-1 1.2-1 2v4"/></svg>
+                            </a>
+                            <!-- LinkedIn Link (Remember to update the Href!) -->
+                            <a href="https://www.linkedin.com/in/sheela-mahato/" target="_blank" class="social-icon group" aria-label="LinkedIn Profile">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-500 group-hover:text-white transition-colors"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 flex justify-center">
+                    <!-- Profile Image with Pulse - IMAGE SOURCE FIXED -->
+                    <div class="p-2 bg-gray-800 rounded-full profile-pulse transition-all hover:scale-[1.05] duration-500">
+                        <img src="Screenshot_from_2025-12-24_00-31-20-removebg-preview (1).png" alt="Sheela Mahato" class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-gray-900">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="section-padding bg-gray-800">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2 class="section-title text-center">About Me</h2>
+                <div class="grid md:grid-cols-2 gap-16 items-center mt-16">
+                    <!-- Image with better design/interaction - IMAGE SOURCE FIXED -->
+                    <div class="flex justify-center about-img-container">
+                        <img src="image copy.png" alt="About photo" class="rounded-2xl shadow-2xl shadow-orange-500/40 border-4 border-orange-500/70 about-img">
+                    </div>
+                    <div>
+                        <p class="text-xl text-gray-300 leading-loose mb-6">
+I’m a Web Developer who loves turning ideas into interactive, user-friendly websites and web apps that look as good as they perform.                        <!-- Removed specific tech stack mentions as requested -->
+                        <p class="text-xl text-gray-300 leading-loose border-l-4 border-cyan-500 pl-6 py-2 bg-gray-900/50 rounded-r-lg transition-all duration-500 hover:border-orange-500 hover:shadow-lg">
+I write clean, efficient code, solve tricky problems with creativity, and collaborate with teams to craft projects that users can’t help but enjoy.
+Whether it’s building a sleek UI or optimizing functionality, I bring both passion and precision to every line of code.                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section (Icon-based) -->
+        <section id="skills" class="section-padding bg-gray-900">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2 class="section-title text-center">Skills</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 mt-16">
+                    
+                    <!-- 1. JavaScript -->
+                    <div class="skill-card-icon bg-gray-800">
+                        <!-- Inline SVG Icon for JavaScript (Lucide: Code) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f0db4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        <h3 class="skill-title-icon text-white">JavaScript</h3>
+                    </div>
+                    
+                    <!-- 2. React (NEW) -->
+                    <div class="skill-card-icon bg-gray-800">
+                        <!-- Inline SVG Icon for React (Lucide: Atom) - Standard React color is used here -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#61dafb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 2v6"/><path d="M12 18v4"/>
+                            <path d="M4.22 8.22l1.42 1.42"/><path d="M18.36 18.36l1.42 1.42"/>
+                            <path d="M4.22 15.78l1.42-1.42"/><path d="M18.36 5.64l1.42-1.42"/>
+                        </svg>
+                        <h3 class="skill-title-icon text-white">React</h3>
+                    </div>
+
+                    <!-- 3. HTML -->
+                    <div class="skill-card-icon bg-gray-800">
+                        <!-- Inline SVG Icon for HTML (Lucide: Braces) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e34c26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3"><path d="M8 7V3L2 9l6 6V9"/><path d="M16 17v4l6-6-6-6v4"/></svg>
+                        <h3 class="skill-title-icon text-white">HTML</h3>
+                    </div>
+
+                    <!-- 4. CSS -->
+                    <div class="skill-card-icon bg-gray-800">
+                        <!-- Inline SVG Icon for CSS (Lucide: Palette) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3"><circle cx="12" cy="12" r="10"/><path d="M12 2v10M17 17l-5-5M12 17l-5-5"/></svg>
+                        <h3 class="skill-title-icon text-white">CSS</h3>
+                    </div>
+
+                    <!-- 5. GitHub -->
+                    <div class="skill-card-icon bg-gray-800">
+          <!-- Node.js Icon -->
+         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+            viewBox="0 0 256 288" fill="#22c55e" class="mb-3">
+
+            <path d="M128 0l128 74v140l-128 74-128-74V74z"/>
+             <path fill="#fff" d="M167.7 195.3c0 16.6-10 26.1-29.4 26.1-15.7 0-24.9-8.1-29.6-18l14.3-8.5c2.8 5 5.4 9.2 11.6 9.2 5.9 0 9.7-2.3 9.7-11.4v-61.7h23.4zm41.8 25.8c-18.2 0-30-8.6-35.8-20l14.3-8.3c3.8 6.2 8.7 10.8 17.3 10.8 7.3 0 12-3.6 12-8.7 0-6-4.7-8.1-12.6-11.6l-4.3-1.8c-12.4-5.3-20.7-11.9-20.7-26 0-12.9 9.8-22.7 25.2-22.7 10.9 0 18.8 3.8 24.5 13.7l-13.7 8.8c-3-5.3-6.3-7.4-10.8-7.4-4.9 0-8 3.1-8 7.4 0 5.2 3.1 7.3 10.2 10.4l4.3 1.8c14.6 6.2 22.9 12.5 22.9 26.7 0 15.3-12.1 23.7-28.4 23.7z"/>
+          </svg>
+
+                <h3 class="skill-title-icon text-white">Node.js</h3>
+                 </div>
+
+                    <div class="skill-card-icon bg-gray-800">
+             <!-- Express.js Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+                 viewBox="0 0 256 256" fill="#ffffff" class="mb-3">
+
+                       <path d="M25 128c0-56.6 45.9-102.5 102.5-102.5S230 71.4 230 128s-45.9 102.5-102.5 102.5S25 184.6 25 128z"/>
+                 <text x="50%" y="56%" text-anchor="middle" font-size="64"
+                   font-family="Arial, Helvetica, sans-serif" fill="#000">
+                          express
+                         </text>
+               </svg>
+
+                  <h3 class="skill-title-icon text-white">Express.js</h3>
+                      </div>
+                         <div class="skill-card-icon bg-gray-800">
+                  <!-- MongoDB Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 256 256" class="mb-3">
+               <path fill="#47A248" d="M128 0s-35 24-41 63c-6 38 16 71 16 71s-3 32 25 48c0 0 30-14 33-48 3-34-33-71-33-71S154 38 128 0z"/>
+                    </svg>
+
+                <h3 class="skill-title-icon text-white">MongoDB</h3>
+                   </div>
+
+                    <!-- 6. VS Code -->
+                    <div class="skill-card-icon bg-gray-800">
+                        <!-- Inline SVG Icon for VS Code (Lucide: Terminal) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                        <h3 class="skill-title-icon text-white">VS Code</h3>
+                    </div>
+
+                    <!-- 7. Figma -->
+                    <div class="skill-card-icon bg-gray-800">
+                        <!-- Inline SVG Icon for Figma (Lucide: Pen Tool) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3"><path d="M12 19l7-7-2-2-7 7-7-7-2 2 7 7"/><path d="M18 13l-6-6-6 6"/><path d="M12 5l-2 2 2 2 2-2z"/></svg>
+                        <h3 class="skill-title-icon text-white">Figma</h3>
+                    </div>
+                    
+                    <!-- 8. Canva -->
+                    <div class="skill-card-icon bg-gray-800">
+                        <!-- Inline SVG Icon for Canva (Lucide: Layout) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-3"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                        <h3 class="skill-title-icon text-white">Canva</h3>
+                    </div>
+
+                   
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- Projects Section -->
+        <section id="projects" class="section-padding bg-gray-900 text-white">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2 class="section-title text-center"> Projects</h2>
+                <div class="grid md:grid-cols-3 gap-10 mt-16">
+                    
+                    
+                    <!--Project 1-->
+                    <div class="project-card bg-gray-900">
+                        <img src="Screenshot from 2025-12-23 23-45-56.png" alt="Project 1 Screenshot" class="project-image">
+                        <h3 class="project-title text-white">iPhone UI Clone</h3>
+                        <p class="project-description text-gray-400">Designed a pixel-perfect iPhone UI clone using React and CSS, focusing on clean layout, responsive design, and reusable components. This project demonstrates strong frontend styling skills and a clear understanding of component-based architecture without backend integration.</p>
+                        <a href="https://iphonesheela.netlify.app/" target="_blank" class="project-link">View Project &rarr;</a>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="project-card bg-gray-900">
+                        <img src="Screenshot from 2025-12-23 23-50-09.png" alt="Project 2 Screenshot" class="project-image">
+                        <h3 class="project-title text-white">AI-Study-Body</h3>
+                        <p class="project-description text-gray-400">A creative and interactive website built with modern frontend design. Optimized for performance and responsiveness.</p>
+                        <a href="https://ai-study-body.netlify.app/" target="_blank" class="project-link">View Project &rarr;</a>
+                    </div>
+         <!-- Project 3 -->
+                    <div class="project-card bg-gray-900">
+                        <img src="Screenshot from 2025-10-24 10-47-02.png" alt="Project 1 Screenshot" class="project-image">
+                        <h3 class="project-title text-white">Kishanganj Campus </h3>
+                        <p class="project-description text-gray-400">A modern and responsive web project showcasing a clean UI with a smooth layout. Focused on high conversion rates.</p>
+                        <a href="https://redss.netlify.app/" target="_blank" class="project-link">View Project &rarr;</a>
+                    </div>
+            <!-- Project 4 -->
+                    <div class="project-card bg-gray-900">
+                        <img src="Screenshot from 2025-10-24 13-00-16.png" alt="Project 1 Screenshot" class="project-image">
+                        <h3 class="project-title text-white">Interactive Web Prototype </h3>
+                        <p class="project-description text-gray-400">Crafted entirely in Figma, this link directs you to the live, fully interactive prototype, showcasing the finished UI and user journey.</p>
+                        <a href="https://pouch-denim-20216131.figma.site/" target="_blank" class="project-link">View Project &rarr;</a>
+                    </div>
+            <!-- Project 5 -->
+                    <div class="project-card bg-gray-900">
+                        <img src="Screenshot from 2025-12-23 23-52-47.png" alt="Project 1 Screenshot" class="project-image">
+                        <h3 class="project-title text-white">YouTube Clone  </h3>
+                        <p class="project-description text-gray-400">Developed a YouTube homepage UI clone using React and CSS, focusing on layout structure, video cards, sidebar navigation, and responsive design. This project highlights frontend skills, component-based architecture, and attention to UI details without backend functionality.</p>
+                        <a href="https://youtube-clone6578.netlify.app/" target="_blank" class="project-link">View Project &rarr;</a>
+                    </div>
+            <!--project 6-->
+            <div class="project-card bg-gray-900">
+                        <img src="Screenshot from 2025-10-23 20-25-15.png" alt="Project 1 Screenshot" class="project-image">
+                        <h3 class="project-title text-white">Aquamarine Commerce UI</h3>
+                        <p class="project-description text-gray-400">This website is a demo of an E-Commerce UI Project named 'Aquamarine'. It displays an attractive and modern online store interface, which is used for learning or demonstration.</p>
+                        <a href="https://aquamarine-queijadas-644ead.netlify.app/" target="_blank" class="project-link">View Project &rarr;</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <!-- Contact Section -->
+<section id="contact" class="section-padding bg-gray-900 text-white">
+    <div class="max-w-xl mx-auto px-4">
+        <h2 class="section-title text-center text-white">Contact Me</h2>
+
+        <!-- Contact Form -->
+        <form id="contact-form" action="https://formspree.io/f/mnjawojp" method="POST" class="mt-10 space-y-6 bg-gray-800 p-8 rounded-2xl shadow-2xl shadow-cyan-500/20 border-t-4 border-cyan-500/70">
+            <input type="text" placeholder="Your Name" required class="input-field" name="name">
+            <input type="email" placeholder="Your Email" required class="input-field" name="email">
+            <textarea placeholder="Your Message" rows="5" required class="input-field" name="message"></textarea>
+            <button type="submit" class="w-full btn-submit">Send Message</button>
+            <p id="submission-message" class="text-center text-green-400 mt-4 hidden font-bold">
+                Thank you for submitting! 🎉
+            </p>
+        </form>
+    </div>
+
+</section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-center py-5 text-gray-500 border-t border-gray-700">
+        <p>&copy; 2025 Sheela Mahato | Designed with passion.</p>
+    </footer>
+
+    <!-- JavaScript for form submission, alert replacement, AND TYPING EFFECT -->
+    <script>
+    // --- Typing Effect Logic ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const nameElement = document.getElementById('name-text');
+        const titleElement = document.getElementById('title-text');
+        
+        const nameText = "Sheela Mahato";
+        const titleText = "Web Devloper"; 
+        
+        function typeText(element, text, speed) {
+            let i = 0;
+            element.classList.add('typing-cursor'); 
+            
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(timer);
+                    element.classList.remove('typing-cursor'); 
+                    
+                    if (element.id === 'name-text') {
+                        setTimeout(() => typeText(titleElement, titleText, 150), 800); 
+                    }
+                }
+            }, speed);
+        }
+
+        typeText(nameElement, nameText, 100);
+    });
+
+    // --- Custom Alert Replacement ---
+    window.alert = function(message) {
+        const existingModal = document.getElementById('custom-alert-modal');
+        if (existingModal) existingModal.remove();
+
+        const modalHtml = `
+            <div id="custom-alert-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-[1000]">
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl max-w-sm w-full transform transition-all duration-300 scale-100 border-2 border-cyan-500">
+                    <p class="text-lg font-semibold text-white mb-6">${message}</p>
+                    <button class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200 w-full"
+                        onclick="document.getElementById('custom-alert-modal').remove()">
+                        OK
+                    </button>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+    };
+
+    // --- Contact Form Logic ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('contact-form');
+        const messageElement = document.getElementById('submission-message');
+
+        if (form) {
+            form.addEventListener('submit', function(event) {
+                // Formspree will handle the submission
+                messageElement.classList.remove('hidden');
+                setTimeout(() => {
+                    messageElement.classList.add('hidden');
+                }, 5000);
+            });
+        }
+    });
+</script>
+
+    <style>
+        /* Shared Styles */
+        .section-title {
+            font-size: 2.75rem; /* 44px */
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: #f3f4f6;
+            border-bottom: 5px solid #f97316; /* Orange accent line */
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            line-height: 1;
+            letter-spacing: 0.05em;
+        }
+
+        /* Navbar Links */
+        .nav-link {
+            text-decoration: none;
+            color: #d1d5db;
+            font-weight: 500;
+            transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease; 
+            border-radius: 0.75rem;
+            padding: 0.5rem 1rem; 
+        }
+        .nav-link:hover, .nav-link:focus {
+            color: #06b6d4; /* Cyan-500 */
+            background-color: #1f2937; 
+            transform: translateY(-3px); 
+            box-shadow: 0 5px 15px rgba(6, 182, 212, 0.2);
+        }
+
+        /* Buttons (Enhanced Interactivity) */
+        .btn-primary {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            background-color: #f97316; /* Orange-500 (Vibrant) */
+            color: #111827; 
+            font-weight: 700;
+            border-radius: 0.75rem;
+            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.6); 
+        }
+        .btn-primary:hover {
+            background-color: #ea580c; /* Orange-600 */
+            transform: scale(1.05) translateY(-2px); 
+            box-shadow: 0 0 30px rgba(249, 115, 22, 1);
+        }
+        .btn-secondary {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            background-color: transparent; 
+            color: #06b6d4; /* Cyan-500 text */
+            font-weight: 600;
+            border: 2px solid #06b6d4;
+            border-radius: 0.75rem;
+            transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #06b6d4;
+            color: #111827;
+            transform: scale(1.05) translateY(-2px); 
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.6);
+        }
+
+        /* Social Icon Style (NEW) */
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.8rem; /* 45px */
+            height: 2.8rem;
+            border-radius: 50%;
+            background-color: #1f2937; /* Gray-800 */
+            border: 2px solid #06b6d4; /* Cyan border */
+            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+            padding: 0.5rem;
+        }
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            background-color: #f97316; /* Orange hover background */
+            border-color: #f97316;
+            box-shadow: 0 10px 20px rgba(249, 115, 22, 0.5);
+        }
+
+        /* Skills Card (Icon Only - High Interaction) */
+        .skill-card-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); 
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease-in-out;
+            border: 1px solid #374151;
+            cursor: pointer;
+            text-align: center;
+        }
+        .skill-card-icon:hover {
+            transform: translateY(-12px) scale(1.1); 
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.7); /* Strong Cyan glow */
+            border-color: #06b6d4;
+            z-index: 20; /* Bring forward on hover */
+        }
+        .skill-title-icon {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            color: #06b6d4;
+            transition: color 0.3s;
+        }
+        .skill-card-icon:hover .skill-title-icon {
+            color: #f97316; /* Change color on hover for visual feedback */
+        }
+        .skill-card-icon svg {
+            transition: transform 0.4s ease;
+        }
+        .skill-card-icon:hover svg {
+            transform: rotateY(180deg);
+        }
+
+        /* Project Card (Enhanced Hover) */
+        .project-card {
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #374151;
+            cursor: pointer;
+        }
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.03); 
+            box-shadow: 0 30px 60px rgba(249, 115, 22, 0.4); /* Orange glow */
+        }
+        .project-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 4px solid #f97316; /* Orange accent */
+        }
+        .project-title {
+            padding: 1.5rem 1.5rem 0.5rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        .project-description {
+            padding: 0 1.5rem 1rem;
+        }
+        .project-link {
+            display: inline-block;
+            color: #06b6d4; 
+            font-weight: 600;
+            padding: 0.5rem 1.5rem 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .project-link:hover {
+            color: #f97316; /* Change color on hover */
+            text-decoration: underline;
+            transform: translateX(8px); 
+        }
+
+        /* Contact Form */
+        .input-field {
+            width: 100%;
+            padding: 1.2rem;
+            border-radius: 0.75rem;
+            border: 2px solid #06b6d4; /* Cyan border */
+            background-color: #111827; 
+            color: #f3f4f6;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .input-field::placeholder {
+            color: #9ca3af;
+        }
+        .input-field:focus {
+            border-color: #f97316; /* Orange focus */
+            outline: none;
+            box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
+        }
+        .btn-submit {
+            padding: 1.2rem;
+            background-color: #f97316; 
+            color: #111827;
+            font-weight: 700;
+            border-radius: 0.75rem;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 10px rgba(249, 115, 22, 0.4);
+        }
+        .btn-submit:hover {
+            background-color: #ea580c;
+            transform: translateY(-2px) scale(1.01);
+        }
+    </style>
+
+</body>
+</html>
